@@ -13,13 +13,10 @@ function randomDice(fn, value) {
         {name: 'D20', min: 1, max: 20}
     ];
 
-    const arrRes = dice.find(c => c.name === value); 
-    if (!arrRes) {
-        null;
-    } else {
-        arrRes;
-    };
-    //return arrRes;
+    const arrRes = dice.find(c => c.name === value.toUpperCase()); 
+    if (!arrRes) { 
+        return null; 
+    }
     return fn(arrRes.min, arrRes.max);
 };
 
@@ -27,4 +24,4 @@ function random(min, max) {
     return Math.floor(Math.random() * (max - min + 1) + min);
 }
 
-console.log(randomDice(random, 'D4'));
+console.log(randomDice(random, 'd4'));
