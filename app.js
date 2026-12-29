@@ -1,7 +1,7 @@
 
 'use strict';
 
-function randomDice(value) {
+function randomDice(fn, value) {
     const dice = [
         {name: 'D4', min: 1, max: 4},
         {name: 'D6', min: 1, max: 6},
@@ -19,13 +19,12 @@ function randomDice(value) {
     } else {
         arrRes;
     };
-    return arrRes;
+    //return arrRes;
+    return fn(arrRes.min, arrRes.max);
 };
 
 function random(min, max) {
     return Math.floor(Math.random() * (max - min + 1) + min);
 }
 
-let result = randomDice('D6');
-
-console.log(random(result.min, result.max));
+console.log(randomDice(random, 'D4'));
