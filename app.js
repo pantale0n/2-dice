@@ -26,6 +26,6 @@ function random(min, max) {
     return Math.floor(Math.random() * (max - min + 1) + min);
 }
 
-let result = randomDice('D4');
+let result = randomDice('D6');
 
 console.log(random(result.min, result.max));
